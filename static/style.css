@@ -1,7 +1,15 @@
+/* ==============================
+   BEATFIT AI - GLOBAL STYLING
+   ============================== */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -11,13 +19,29 @@ body {
     min-height: 100vh;
 }
 
+::selection {
+    background: #b8ff35;
+    color: #0b0b0f;
+}
+
+
+/* ==============================
+   NAVIGATION BAR
+   ============================== */
+
 nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 24px 6%;
     border-bottom: 1px solid #26262e;
+    background: #0b0b0f;
     gap: 15px;
+}
+
+nav h2 {
+    font-size: 28px;
+    letter-spacing: -1px;
 }
 
 span {
@@ -30,10 +54,17 @@ span {
     padding: 10px 16px;
     border-radius: 30px;
     font-size: 13px;
+    background: rgba(184, 255, 53, 0.05);
 }
+
+
+/* ==============================
+   HERO SECTION
+   ============================== */
 
 .hero {
     padding: 80px 6% 50px;
+
     background: radial-gradient(
         ellipse at top right,
         #24183f,
@@ -45,20 +76,28 @@ span {
     color: #b8ff35;
     letter-spacing: 3px;
     font-size: 12px;
+    font-weight: bold;
     margin-bottom: 20px;
 }
 
 h1 {
     font-size: clamp(45px, 7vw, 90px);
     line-height: 1.05;
+    letter-spacing: -2px;
 }
 
 .description {
     color: #aaaaaa;
     max-width: 500px;
     line-height: 1.7;
+    font-size: 16px;
     margin: 25px 0;
 }
+
+
+/* ==============================
+   BUTTONS
+   ============================== */
 
 button {
     background: #b8ff35;
@@ -68,18 +107,48 @@ button {
     font-weight: bold;
     border-radius: 10px;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.2s ease;
 }
 
 button:hover {
     background: #d0ff80;
     transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(184, 255, 53, 0.2);
 }
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+button:focus-visible {
+    outline: 2px solid #8b5cf6;
+    outline-offset: 3px;
+}
+
+#message {
+    color: #b8ff35;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   FEATURE CARDS
+   ============================== */
 
 .features {
     display: grid;
+
     grid-template-columns:
         repeat(auto-fit, minmax(220px, 1fr));
+
     gap: 20px;
     padding: 30px 6%;
 }
@@ -89,25 +158,330 @@ button:hover {
     border: 1px solid #2b2b35;
     border-radius: 18px;
     padding: 28px;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .card:hover {
     border-color: #b8ff35;
     transform: translateY(-5px);
+    box-shadow: 0 5px 25px rgba(184, 255, 53, 0.08);
 }
 
 .card h2 {
     color: #b8ff35;
     margin-bottom: 12px;
+    font-size: 24px;
 }
 
 .card p {
     color: #aaaaaa;
-    line-height: 1.5;
+    line-height: 1.6;
+    font-size: 14px;
 }
 
-#message {
-    color: #b8ff35;
+
+/* ==============================
+   BEATFIT AI COACH SECTION
+   ============================== */
+
+.coach-section {
+    padding: 60px 6% 80px;
+}
+
+.coach-section h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.coach-description {
+    color: #aaaaaa;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 700px;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 900px;
+    background: #16161e;
+    border: 1px solid #30303a;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ==============================
+   CHAT MESSAGE AREA
+   ============================== */
+
+#chat-box {
+    height: 350px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px;
+    scroll-behavior: smooth;
+}
+
+.ai-message,
+.user-message {
+    padding: 15px 20px;
+    border-radius: 15px;
+    max-width: 85%;
+    line-height: 1.7;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ai-message {
+    background: #24242e;
+    color: #ffffff;
+    align-self: flex-start;
+    border-left: 3px solid #b8ff35;
+    border-bottom-left-radius: 4px;
+}
+
+.user-message {
+    background: #b8ff35;
+    color: #0b0b0f;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+
+/* ==============================
+   QUICK QUESTION BUTTONS
+   ============================== */
+
+.suggestions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
     margin-top: 20px;
+}
+
+.suggestions button {
+    background: transparent;
+    border: 1px solid #444444;
+    color: #b8ff35;
+    padding: 10px 15px;
+    font-size: 12px;
+    border-radius: 20px;
+}
+
+.suggestions button:hover {
+    background: #24242e;
+    border-color: #b8ff35;
+    box-shadow: none;
+}
+
+
+/* ==============================
+   CHAT INPUT
+   ============================== */
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.chat-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #0b0b0f;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.chat-input input::placeholder {
+    color: #888888;
+}
+
+.chat-input input:focus {
+    outline: 1px solid #b8ff35;
+    border-color: #b8ff35;
+}
+
+#send-button {
+    padding: 15px 25px;
+}
+
+
+/* ==============================
+   AI DISCLAIMER
+   ============================== */
+
+.ai-disclaimer {
+    color: #999999;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 15px;
+    text-align: center;
+}
+
+
+/* ==============================
+   CUSTOM SCROLLBAR
+   ============================== */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b0b0f;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b3b45;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b8ff35;
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 18px 5%;
+    }
+
+    nav h2 {
+        font-size: 23px;
+    }
+
+    .trial {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    .hero {
+        padding: 55px 5% 35px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px 5%;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 20px;
+    }
+
+    .coach-section {
+        padding: 40px 5%;
+    }
+
+    .chat-container {
+        padding: 15px;
+    }
+
+    #chat-box {
+        height: 320px;
+    }
+
+    .ai-message,
+    .user-message {
+        max-width: 90%;
+        padding: 12px 15px;
+    }
+
+    .suggestions {
+        gap: 7px;
+    }
+
+    .suggestions button {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+
+    #send-button {
+        padding: 12px 18px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    h1 {
+        font-size: 40px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-input {
+        gap: 7px;
+    }
+
+    .chat-input input {
+        font-size: 13px;
+        padding: 12px;
+    }
+}
+
+
+/* Reduce animations if requested by the user */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+/* BEATFIT COACH - ROBOT AVATAR */
+
+.ai-message {
+    position: relative;
+    margin-left: 48px;
+    padding: 15px 20px;
+    white-space: pre-line;
+    max-width: calc(100% - 48px);
+}
+
+.ai-message::before {
+    content: "";
+    position: absolute;
+
+    left: -48px;
+    top: 0;
+
+    width: 36px;
+    height: 36px;
+
+    background-color: #b8ff35;
+    border-radius: 50%;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230b0b0f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 8V4H8'/%3E%3Crect width='16' height='12' x='4' y='8' rx='2'/%3E%3Cpath d='M2 14h2M20 14h2M9 13v2M15 13v2'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 23px;
+
+    box-shadow: 0 0 12px rgba(184, 255, 53, 0.2);
 }
