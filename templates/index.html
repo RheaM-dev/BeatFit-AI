@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>BeatFit AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>BeatFit<span> AI</span></h2>
+        <div class="trial">45 Active Days Free</div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <p class="tag">BUILT FOR INDIA</p>
+
+            <h1>Your fitness.<br>
+                Your fuel.<br>
+                <span>Your rhythm.</span>
+            </h1>
+
+            <p class="description">
+                Your intelligent fitness, nutrition and
+                music companion. One platform for a
+                stronger, healthier you.
+            </p>
+
+            <button onclick="startJourney()">
+                Start Your Journey
+            </button>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="features">
+
+            <div class="card">
+                <h2>Train</h2>
+                <p>Personalized workouts and progress.</p>
+            </div>
+
+            <div class="card">
+                <h2>Fuel</h2>
+                <p>Smart diet and nutrition tracking.</p>
+            </div>
+
+            <div class="card">
+                <h2>Rhythm</h2>
+                <p>Music that matches your workout.</p>
+            </div>
+
+            <div class="card">
+                <h2>Coach</h2>
+                <p>Your multilingual AI companion.</p>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
